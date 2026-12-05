@@ -1,3 +1,4 @@
+
 import 'dotenv/config';
 import dns from 'node:dns/promises';
 dns.setServers(['1.1.1.1', '8.8.8.8']);
@@ -11,6 +12,7 @@ async function main() {
     console.log(chalk.white.bgGreen.bold("Connected to DB"));
   } catch (err) {
     console.log(chalk.blue.bgRed.bold("Error connecting to DB"), err);
+    throw err;
   }
 }
 
